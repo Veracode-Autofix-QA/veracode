@@ -4,16 +4,15 @@ veracode_static_scan:
     branches_to_run:
       - js-dynamic
     branches_to_exclude:
-      - branch-1
+      - default_branch
   pull_request:
-    trigger: true
+    trigger: false
     action:
-      - opened
-      - synchronize
+      - closed
     target_branch:
-      - master
+      - default_branch
   analysis_on_platform: false
-  break_build_policy_findings: false
+  break_build_policy_findings: true
   break_build_invalid_policy: false
   break_build_on_error: true
   error_message: Veracode static scan faced a problem.
@@ -24,35 +23,39 @@ veracode_static_scan:
     trigger: false
     commands:
       - Veracode Static Scan
+  fix_for_sast:
+    pull_request:
+      trigger: true
+  analysis_branch: ENTER BRANCH NAME HERE
 veracode_sca_scan:
   push:
-    trigger: false
-    branches_to_run:
-      - js-dynamic
-    branches_to_exclude:
-      - branch-1
-  pull_request:
     trigger: true
+    branches_to_run:
+      - default_branch
+    branches_to_exclude:
+      - default_branch
+  pull_request:
+    trigger: false
     action:
       - opened
       - synchronize
     target_branch:
-      - master
+      - default_branch
+  fix_for_sca:
+    pull_request:
+      trigger: true
   break_build_on_error: false
-  break_build_policy_findings: false
+  break_build_policy_findings: true
   error_message: Veracode static scan faced a problem.
   issues:
     trigger: false
     commands:
       - Veracode SCA Scan
-  fix_for_sca:
-    pull_request:
-      trigger: true
 veracode_iac_secrets_scan:
   push:
-    trigger: false
+    trigger: true
     branches_to_run:
-      - js-dynamic
+      - default_branch
     branches_to_exclude:
       - branch-1
   pull_request:
@@ -61,7 +64,7 @@ veracode_iac_secrets_scan:
       - opened
       - synchronize
     target_branch:
-      - master
+      - default_branch
   break_build_policy_findings: true
   break_build_on_error: false
   error_message: Veracode static scan faced a problem.
@@ -69,3 +72,4 @@ veracode_iac_secrets_scan:
     trigger: false
     commands:
       - Veracode IAC Scan
+  policy: Vera Policy
