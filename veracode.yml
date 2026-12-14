@@ -2,13 +2,14 @@ veracode_static_scan:
   push:
     trigger: false
     branches_to_run:
-      - js-dynamic
+      - autofix-validation
     branches_to_exclude:
       - default_branch
   pull_request:
-    trigger: false
+    trigger: true
     action:
-      - closed
+      - opened
+      - synchronize
     target_branch:
       - default_branch
   analysis_on_platform: false
@@ -26,16 +27,14 @@ veracode_static_scan:
   fix_for_sast:
     pull_request:
       trigger: true
-  analysis_branch: ENTER BRANCH NAME HERE
+  analysis_branch: autofix-validation
 veracode_sca_scan:
   push:
     trigger: true
     branches_to_run:
       - default_branch
-    branches_to_exclude:
-      - default_branch
   pull_request:
-    trigger: false
+    trigger: true
     action:
       - opened
       - synchronize
